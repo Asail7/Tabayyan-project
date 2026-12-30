@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+  Tabayyan visual identity
+  - near-black surfaces, warm off-white type, ONE electric-lime accent
+  - orange / red / green appear only as security states (never as decoration)
+  Colors use @theme (not "inline") so the print stylesheet can override the variables.
+*/
+@theme {
+  --color-paper: #0d0d0f;
+  --color-surface: #161618;
+  --color-surface2: #1f1f23;
+  --color-ink: #f2f0ea;
+  --color-muted: #8f8f98;
+  --color-line: #2b2b30;
+  --color-bone: #f2f0ea;
+  --color-brand: #d7ff3a;
+  --color-brand-hover: #e7ff7c;
+  --color-brand-ink: #0d0d0f;
+
+  --color-sev-critical: #ff4438;
+  --color-sev-high: #ff7a1a;
+  --color-sev-medium: #ffb020;
+  --color-sev-low: #3ddc84;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cairo), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-latin: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  Fonts: Cairo (heavy weights) for editorial headings, IBM Plex Sans Arabic for text.
+  To use your licensed Thmanyah files instead, add @font-face rules and put the family
+  name first in --font-display / --font-sans above.
+*/
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+}
+
+/*
+  Outlined display type.
+  Variable fonts contain overlapping contours; a plain text-stroke draws them as lines inside the letters.
+  paint-order paints the stroke first and the (opaque) fill on top, so only the outer edge stays visible.
+  --outline-fill must equal the background behind the text.
+*/
+.outline-text {
+  color: var(--outline-fill, var(--color-paper));
+  -webkit-text-stroke: 4px var(--color-ink);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+@media (min-width: 1024px) {
+  .outline-text {
+    -webkit-text-stroke-width: 6px;
+  }
+}
+
+/* ───── hero: one orchestrated load sequence ───── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.6em); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-3rem) rotate(-4deg) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+.drop { animation: drop 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) both; animation-delay: 0.35s; }
+
+/* ───── motion that answers an action (scanning) ───── */
+@keyframes scan {
+  0%   { transform: translateY(-4%); }
+  100% { transform: translateY(104%); }
+}
+.scanbar { animation: scan 1.15s ease-in-out infinite alternate; }
+
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───── print (reports page) ───── */
+@media print {
+  :root {
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface2: #f4f4f4;
+    --color-ink: #111111;
+    --color-muted: #555555;
+    --color-line: #cccccc;
+    --color-brand: #111111;
+    --color-brand-ink: #ffffff;
+  }
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+/* horizontal scan (link field) */
+@keyframes scanx {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.scanx { animation: scanx 1.1s ease-in-out infinite alternate; }
+
+/* scan sweeps: the bright edge travels across the whole field */
+@keyframes sweep  { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes sweepx { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.sweep  { animation: sweep  1.5s ease-in-out infinite alternate; }
+.sweepx { animation: sweepx 1.3s ease-in-out infinite alternate; }
+

@@ -214,6 +214,10 @@ const ar = {
       note: "الفحص بدون حساب. الحساب فقط لحفظ البلاغات ومتابعتها.",
       cta: "ابدأ الفحص",
       rights: "تبيّن",
+      copyright: {
+    text: "© 2027 جميع الحقوق محفوظة. تم التطوير بواسطة",
+    name: "أصايل",
+  },
     },
     pages: {
       message: { title: "تحليل الرسائل", sub: "الصق رسالة SMS أو بريدًا أو محادثة، أو صف ما حدث لك. نكشف أنماط التصيّد ونرتّب لك خطوات التصرف.", points: ["نظلّل العبارات المشبوهة داخل النص", "نفصل الحوادث المتعددة إلى بلاغات", "نخفي بياناتك الحساسة قبل التحليل"] },
@@ -553,6 +557,10 @@ const en: Dictionary = {
       note: "Scanning needs no account. An account is only for saving and tracking reports.",
       cta: "Start scan",
       rights: "Tabayyan",
+      copyright: {
+  text: "© 2027 All rights reserved. Developed by",
+  name: "Asail",
+},
     },
     pages: {
       message: { title: "Message analysis", sub: "Paste an SMS, an email or a chat, or describe what happened. We find phishing patterns and order your next steps.", points: ["We highlight suspicious phrases in the text", "We split multiple incidents into separate reports", "We hide your sensitive data before analysis"] },
